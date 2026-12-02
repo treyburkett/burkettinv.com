@@ -38,6 +38,10 @@ The empty manifest:
 
 To publish a build:
 
+A small installer can also be served from this site: put the file in `products/downloads/` and use
+`https://burkettinv.com/products/downloads/<file>` as the `url`. Walli Voice for Windows is published this way.
+GitHub Pages refuses files over 100 MB, so a large download needs a release or another host.
+
 1. Create a GitHub release on `treyburkett/burkettinv.com` with the tag `walli-agent-v1.0.0` or
    `walli-voice-v0.1.0` and upload the installer. Asset names: `Walli-Agent-1.0.0-arm64.dmg`,
    `Walli-Voice-0.1.0-x64-setup.exe`.

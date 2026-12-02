@@ -4,7 +4,16 @@
     "mac": null
   },
   "walli-voice": {
-    "windows": null,
+    "windows": {
+      "version": "0.1.0",
+      "url": "https://burkettinv.com/products/downloads/Walli-Voice-0.1.0-x64-setup.exe",
+      "sha256": "650361ac3da83794d6b7683c88f99aecbd325c014d832b3679558ab41b6d17f8",
+      "size_bytes": 1839823,
+      "min_os": "Windows 10",
+      "arch": "64-bit (x64)",
+      "released": "2026-12-02",
+      "signed": false
+    },
     "mac": null
   }
 }
