@@ -831,7 +831,7 @@ figcaption { font-size: 13px; line-height: 1.5; color: var(--quiet); }
 .v-toast i { width: 22px; height: 22px; border-radius: var(--r-pill); background: #fff; color: #111; display: grid; place-items: center; }
 .v-toast i svg { width: 11px; height: 11px; }
 
-/* the Voice hero: capsule at the top of the screen, the result window below */
+/* the Voice hero: the capsule, with the result window below */
 .v-stage .capsule { position: absolute; top: 5%; left: 50%; translate: -50% 0; z-index: 3; }
 .v-stage .v-window { position: absolute; left: 7%; right: 7%; top: 24%; bottom: 7%; }
 .v-stage .v-toast { position: absolute; top: 9%; left: 50%; translate: -50% 0; z-index: 3; opacity: 0; }

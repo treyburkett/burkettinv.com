@@ -2,7 +2,7 @@
 
    1. Downloads: reads /products/downloads.json and fills each download area.
       Without JavaScript, or when an entry is null, the page keeps the
-      "in final signing" state that is already written in the HTML.
+      "coming soon" state that is already written in the HTML.
    2. Contact: one address per page (the footer link marked data-contact);
       links marked data-contact-ref are pointed at it.
    3. Small comforts: section reveal, the "you are here" marker in a table of contents. */

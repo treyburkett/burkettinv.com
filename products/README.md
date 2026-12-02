@@ -23,7 +23,7 @@ products/
 ## Publishing a download
 
 Every download button on the site is drawn from `downloads.json`. A page never shows a button for a file that
-is not in the manifest. While an entry is `null`, the page shows the "In final signing" state. That state is
+is not in the manifest. While an entry is `null`, the page shows the "Coming soon" state. That state is
 also what a visitor sees with JavaScript turned off, because it is written into the HTML.
 
 The empty manifest:
