@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walli Voice Help · Keys, the hold key, pasting, troubleshooting</title>
+<meta name="description" content="Getting started with Walli Voice: installing on Windows, getting a Groq key, the hold key, pasting, the Windows microphone setting, troubleshooting and uninstalling.">
+<link rel="canonical" href="https://burkettinv.com/products/walli-voice/help/">
+<meta name="theme-color" content="#FDFCFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1E1C" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Walli">
+<meta property="og:title" content="Walli Voice Help · Keys, the hold key, pasting, troubleshooting">
+<meta property="og:description" content="Getting started with Walli Voice: installing on Windows, getting a Groq key, the hold key, pasting, the Windows microphone setting, troubleshooting and uninstalling.">
+<meta property="og:url" content="https://burkettinv.com/products/walli-voice/help/">
+<meta property="og:image" content="https://burkettinv.com/products/assets/og/walli.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/products/assets/products.css?v=20261202">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/products/assets/products.js?v=20261202" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/products/" aria-label="Walli, all products">
+        <img class="logo-ink" src="/products/assets/brand/walli-wordmark-ink.svg" width="71" height="26" alt="Walli">
+        <img class="logo-white" src="/products/assets/brand/walli-wordmark-white.svg" width="71" height="26" alt="Walli">
+      </a>
+      <nav class="site-nav" aria-label="Walli products">
+        <a href="/products/walli-agent/">Agent</a>
+        <a href="/products/walli-voice/" aria-current="true">Voice</a>
+        <a class="ext" href="https://wallicalendar.com/">Calendar</a>
+      </nav>
+    </div>
+  </header>
+  <div class="product-bar">
+    <div class="wrap">
+      <a class="product-name" href="/products/walli-voice/">Walli Voice</a>
+      <nav class="product-nav" aria-label="Walli Voice">
+        <a class="wide" href="/products/walli-voice/">Overview</a>
+        <a href="/products/walli-voice/help/" aria-current="page">Help</a>
+        <a href="/products/walli-voice/privacy/">Privacy</a>
+        <a class="btn btn-primary btn-sm" href="/products/walli-voice/#download">Download</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main">
+    <header class="doc-hero">
+      <div class="wrap">
+        <p class="eyebrow">Walli Voice · Help</p>
+        <h1 class="h1">Getting started, and getting unstuck.</h1>
+        <p class="lede">Install the app, add one key, and try a first dictation. The rest of this page covers pasting, the Windows microphone setting, what to do when something goes wrong, and how to remove everything.</p>
+        <p class="hero-meta"><span>For version 0.1.0</span><span>Windows 10 and 11, 64-bit</span></p>
+      </div>
+    </header>
+
+    <div class="wrap doc">
+      <nav class="toc" aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <ol>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#smartscreen">SmartScreen</a></li>
+          <li><a href="#key">Get a Groq key</a></li>
+          <li><a href="#hold-key">The hold key</a></li>
+          <li><a href="#paste">Pasting</a></li>
+          <li><a href="#microphone">Microphone setting</a></li>
+          <li><a href="#modes">Modes and words</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#uninstall">Uninstall</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose wide">
+        <section id="install">
+          <h2><span class="num">01</span>Install</h2>
+          <p>Walli Voice runs on 64-bit Windows 10 and Windows 11. It needs an internet connection and an API key from a speech service. Groq is the one it starts on.</p>
+          <ol class="steps-list">
+            <li><strong>Download the installer</strong> from the <a href="/products/walli-voice/#download">download section</a>. The file is named <code>Walli-Voice-0.1.0-x64-setup.exe</code>.</li>
+            <li><strong>Run it.</strong> It installs for your Windows account only, so it does not ask for an administrator password. If your PC does not have Microsoft’s WebView2 runtime, the installer fetches it from Microsoft.</li>
+            <li><strong>Open Walli Voice.</strong> The first window explains the microphone, the clipboard and the keys. An icon appears in the system tray, near the clock.</li>
+            <li><strong>Add your key</strong> in Settings. See <a href="#key">Get a Groq key</a>.</li>
+            <li><strong>Try it.</strong> Click into any text field, hold <kbd>Right Ctrl</kbd>, say a sentence, and let go.</li>
+          </ol>
+          <h3>Check the download</h3>
+          <p>The download section shows the file’s SHA-256. To compare it, open PowerShell in your Downloads folder and run:</p>
+          <pre class="code"><code>Get-FileHash .\Walli-Voice-0.1.0-x64-setup.exe -Algorithm SHA256</code></pre>
+          <p>The two values should match exactly. If they do not, delete the file and download it again from this site.</p>
+        </section>
+
+        <section id="smartscreen">
+          <h2><span class="num">02</span>If Windows SmartScreen warns you</h2>
+          <p>The download section says whether the current build is code-signed. A signed build usually installs without this warning. A build that is not yet signed shows a blue box that reads “Windows protected your PC”.</p>
+          <p>That box means Windows does not recognise the publisher. It does not mean the file is harmful, and it does not mean it is safe. If you see it:</p>
+          <ol class="steps-list">
+            <li>Make sure you downloaded the file from this site.</li>
+            <li>Compare the SHA-256 as described above.</li>
+            <li>Only if it matches, choose <strong>More info</strong>, then <strong>Run anyway</strong>.</li>
+          </ol>
+          <p>If you would rather wait for a signed build, close the box and choose <strong>Don’t run</strong>. Nothing has been installed.</p>
+        </section>
+
+        <section id="key">
+          <h2><span class="num">03</span>Get a Groq key</h2>
+          <p>Walli Voice has no key of its own. You use yours, and Groq bills you for what you use. One key covers both speech and polishing.</p>
+          <ol class="steps-list">
+            <li>Sign in at <a class="ext" href="https://console.groq.com" rel="noopener">console.groq.com</a> and create an API key. Copy it.</li>
+            <li>In Walli Voice, open <strong>Settings</strong>, then <strong>Speech</strong>. Leave the provider on <strong>Groq</strong> and the model on its default.</li>
+            <li>Paste the key into <strong>Speech key</strong> and choose <strong>Save</strong>.</li>
+            <li>Leave <strong>Cleanup key</strong> empty. Polishing reuses the speech key when both are set to Groq.</li>
+          </ol>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Key</th><th>What it is for</th><th>If you leave it empty</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Speech</th><td data-label="What it is for">Turning your recording into text. Groq by default, or OpenAI.</td><td data-label="If you leave it empty">Dictation does not start.</td></tr>
+                <tr><th scope="row">TypeSafe</th><td data-label="What it is for">Jev, a classifier that decides the format and whether the words need polishing.</td><td data-label="If you leave it empty">Walli Voice uses the mode you picked, or Message. The history row says the decision was a fallback.</td></tr>
+                <tr><th scope="row">Cleanup</th><td data-label="What it is for">The small chat model that polishes text.</td><td data-label="If you leave it empty">The speech key is reused when both providers are the same.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>Keys are saved in Windows Credential Manager. They are not written to the settings file. To use OpenAI instead, change the provider in Settings and paste an OpenAI key.</p>
+          <p class="notice">Treat an API key like a password. Do not paste it into chats or screenshots. If a key leaks, delete it in your provider’s console and make a new one.</p>
+        </section>
+
+        <section id="hold-key">
+          <h2><span class="num">04</span>The hold key</h2>
+          <p>On Windows the hold key starts as <kbd>Right Ctrl</kbd>. Right Alt is not the default because on many keyboard layouts it is AltGr and types characters.</p>
+          <dl class="keys">
+            <div><dt><kbd>Right Ctrl</kbd> hold</dt><dd>Start listening. The capsule appears at the bottom of the screen, just above the taskbar.</dd></div>
+            <div><dt><kbd>Right Ctrl</kbd> release</dt><dd>Finish. The recording is sent and the text comes back.</dd></div>
+            <div><dt>The check on the capsule</dt><dd>Finish, the same as letting go.</dd></div>
+            <div><dt><kbd>Esc</kbd> or the X</dt><dd>Cancel. The recording is dropped and nothing is copied, pasted or saved.</dd></div>
+          </dl>
+          <p>While you hold it, Walli Voice keeps the key from reaching the app you are in, so it does not act as Ctrl there.</p>
+          <h3>Change the key</h3>
+          <p>Open <strong>Settings</strong>, then <strong>Hotkey</strong>. You can use a single modifier such as <code>rightctrl</code>, or a combination such as <code>ctrl+space</code> or <code>win+space</code>. A plain letter on its own is not accepted, so dictation cannot start while you type.</p>
+        </section>
+
+        <section id="paste">
+          <h2><span class="num">05</span>Pasting</h2>
+          <p>Every successful dictation is copied to the clipboard and shown in large type in the Walli Voice window. That always happens.</p>
+          <p>Pasting is a separate switch, <strong>Paste into app</strong>, and it is on to begin with. When it is on, Walli Voice presses <kbd>Ctrl</kbd> <kbd>V</kbd> for you in the app you were using.</p>
+          <ul>
+            <li>If the Walli Voice window itself is in front, nothing is pasted. The text is already there to read. Click into the other app and press <kbd>Ctrl</kbd> <kbd>V</kbd>.</li>
+            <li>If a key is still held when the text is ready, the shortcut is not sent, so it cannot turn into a different shortcut. Press <kbd>Ctrl</kbd> <kbd>V</kbd> yourself.</li>
+            <li>The dictated text replaces what was on your clipboard. The earlier contents are not put back.</li>
+            <li>If you use Windows clipboard history or sync the clipboard across devices, dictated text is kept or synced there like anything else you copy. Those are Windows settings, under System, Clipboard.</li>
+          </ul>
+          <p>Turn the switch off if you prefer to paste by hand every time.</p>
+        </section>
+
+        <section id="microphone">
+          <h2><span class="num">06</span>The Windows microphone setting</h2>
+          <p>Windows can block desktop apps from the microphone. If the capsule appears but no words come back, check this first.</p>
+          <h3>Windows 11</h3>
+          <ol class="steps-list">
+            <li>Open <strong>Settings</strong>, then <strong>Privacy &amp; security</strong>, then <strong>Microphone</strong>.</li>
+            <li>Turn on <strong>Microphone access</strong>.</li>
+            <li>Turn on <strong>Let apps access your microphone</strong>.</li>
+            <li>Turn on <strong>Let desktop apps access your microphone</strong>.</li>
+          </ol>
+          <h3>Windows 10</h3>
+          <ol class="steps-list">
+            <li>Open <strong>Settings</strong>, then <strong>Privacy</strong>, then <strong>Microphone</strong>.</li>
+            <li>Under <strong>Allow access to the microphone on this device</strong>, choose <strong>Change</strong> and turn it on.</li>
+            <li>Turn on <strong>Allow apps to access your microphone</strong>.</li>
+            <li>Turn on <strong>Allow desktop apps to access your microphone</strong>.</li>
+          </ol>
+          <p>Then check that the right microphone is the default input under <strong>Settings</strong>, <strong>System</strong>, <strong>Sound</strong>. In Walli Voice, <strong>Settings</strong>, <strong>Privacy</strong> has a <strong>Check</strong> button that tests the microphone.</p>
+        </section>
+
+        <section id="modes">
+          <h2><span class="num">07</span>Modes, dictionary and snippets</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mode</th><th>What you get</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Auto</th><td data-label="What you get">Walli Voice picks Raw, Message, Email or Custom for each dictation. This needs the TypeSafe key; without it, Auto behaves as Message.</td></tr>
+                <tr><th scope="row">Raw</th><td data-label="What you get">Your wording, with fillers removed and punctuation fixed.</td></tr>
+                <tr><th scope="row">Message</th><td data-label="What you get">A chat message. No subject line, and no sign-off unless you said one.</td></tr>
+                <tr><th scope="row">Email</th><td data-label="What you get">A subject line, a blank line, then the body.</td></tr>
+                <tr><th scope="row">Custom</th><td data-label="What you get">Whatever your own prompt asks for.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ul>
+            <li><strong>Dictionary.</strong> Names and terms to keep spelled your way. They are given to the speech service and to the polishing model as hints.</li>
+            <li><strong>Snippets.</strong> A spoken shortcut and the text it stands for. Say “sig” and get your sign-off.</li>
+            <li><strong>History.</strong> The last 50 dictations, with copy and paste again. Each row shows which steps ran. <strong>Clear</strong> empties it.</li>
+            <li><strong>Files.</strong> Choose an audio or video file in the window to transcribe it the same way.</li>
+          </ul>
+        </section>
+
+        <section id="troubleshooting">
+          <h2><span class="num">08</span>Troubleshooting</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>What you see</th><th>What to try</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">“Add a speech-to-text key in Settings”</th><td data-label="What to try">No speech key is saved. Add one under Settings, Speech.</td></tr>
+                <tr><th scope="row">The key is rejected</th><td data-label="What to try">Check that the key matches the provider you selected, and that it has not been deleted in the provider’s console. Paste it again and save.</td></tr>
+                <tr><th scope="row">“No words came through”</th><td data-label="What to try">Check the Windows microphone setting above and the default input device. Speak a little closer to the microphone.</td></tr>
+                <tr><th scope="row">“Could not reach the transcription service”</th><td data-label="What to try">Check your connection. A firewall or proxy may be blocking the provider.</td></tr>
+                <tr><th scope="row">Text was copied but not pasted</th><td data-label="What to try">Check that <strong>Paste into app</strong> is on and that the Walli Voice window was not in front. Press <kbd>Ctrl</kbd> <kbd>V</kbd>; the text is on the clipboard.</td></tr>
+                <tr><th scope="row">Nothing pastes into one particular app</th><td data-label="What to try">An app running as administrator may not accept input from a normal app. Paste by hand with <kbd>Ctrl</kbd> <kbd>V</kbd>.</td></tr>
+                <tr><th scope="row">The hold key does nothing</th><td data-label="What to try">Check that Walli Voice is running: look for its tray icon. Check the key under Settings, Hotkey. Another program may be using the same key.</td></tr>
+                <tr><th scope="row">The row says “Fallback decided”</th><td data-label="What to try">The TypeSafe key is missing, or Jev could not be reached. The text is still delivered using your selected mode.</td></tr>
+                <tr><th scope="row">The text was polished when I wanted my exact words</th><td data-label="What to try">Choose Raw. The history row also shows what was heard before polishing.</td></tr>
+                <tr><th scope="row">I closed the window and it is still running</th><td data-label="What to try">That is by design. Right-click the tray icon and choose <strong>Quit</strong>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Ask for help</h3>
+          <p>Write to us at <a href="#contact" data-contact-ref>the address at the foot of this page</a>. Say what you saw and what you expected. Never send an API key.</p>
+        </section>
+
+        <section id="uninstall">
+          <h2><span class="num">09</span>Update, uninstall and delete your data</h2>
+          <h3>Update</h3>
+          <p>Walli Voice does not update itself. To update, download the new installer from this site and run it. Your settings, history and keys are kept.</p>
+          <h3>Uninstall</h3>
+          <ol class="steps-list">
+            <li>Right-click the tray icon and choose <strong>Quit</strong>.</li>
+            <li>Open Windows <strong>Settings</strong>, then <strong>Apps</strong>, then <strong>Installed apps</strong>. On Windows 10 this is <strong>Apps &amp; features</strong>.</li>
+            <li>Find <strong>Walli Voice</strong> and choose <strong>Uninstall</strong>.</li>
+            <li>Tick <strong>Delete the application data</strong> to also remove your settings, your history and the saved API keys.</li>
+          </ol>
+          <h3>If you did not tick the box</h3>
+          <ul>
+            <li><strong>Settings and history</strong> are in <code>%APPDATA%\com.burkettinvestments.voice</code>. Paste that into the File Explorer address bar and delete the folder.</li>
+            <li><strong>Keys</strong> are in Credential Manager. Open Control Panel, then Credential Manager, then Windows Credentials, and remove the entries that begin with <code>com.burkettinvestments.voice</code>.</li>
+          </ul>
+          <p>Uninstalling does not delete anything at Groq, OpenAI or TypeSafe. To stop a key working, delete it in that provider’s console.</p>
+        </section>
+
+        <section>
+          <div class="next two">
+            <a href="/products/walli-voice/privacy/"><b>Privacy policy</b><span>Exactly what is sent to each service, and what stays on your PC.</span></a>
+            <a href="/products/terms/"><b>Terms of use</b><span>The short terms that cover the download.</span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/products/" aria-label="Walli, all products">
+        <img class="logo-ink" src="/products/assets/brand/walli-wordmark-ink.svg" width="71" height="26" alt="Walli">
+        <img class="logo-white" src="/products/assets/brand/walli-wordmark-white.svg" width="71" height="26" alt="Walli">
+      </a>
+          <p>A Burkett Investments product.</p>
+        </div>
+        <nav class="footer-col" aria-label="Walli Voice pages">
+          <h2>Walli Voice</h2>
+          <a href="/products/walli-voice/">Overview</a>
+          <a href="/products/walli-voice/#download">Download</a>
+          <a href="/products/walli-voice/help/">Help</a>
+          <a href="/products/walli-voice/privacy/">Privacy policy</a>
+          <a href="/products/terms/">Terms of use</a>
+        </nav>
+        <nav class="footer-col" aria-label="The Walli family">
+          <h2>The Walli family</h2>
+          <a href="/products/">All products</a>
+          <a href="/products/walli-agent/">Walli Agent</a>
+          <a class="ext" href="https://wallicalendar.com/">Walli Calendar</a>
+        </nav>
+        <div class="footer-col" id="contact">
+          <h2>Contact</h2>
+          <a data-contact href="mailto:support@burkettinv.com">support@burkettinv.com</a>
+          <span>Burkett Investments LLC<br>Tennessee, USA</span>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="parent" href="/" aria-label="Burkett Investments, home">
+          <img class="on-light" src="/brand/burkett-wordmark-light.svg" height="20" alt="Burkett Investments">
+          <img class="on-dark" src="/brand/burkett-wordmark-dark.svg" height="20" alt="Burkett Investments">
+        </a>
+        <p>© 2026 Burkett Investments LLC</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

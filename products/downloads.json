@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "walli-agent": {
+    "mac": null
+  },
+  "walli-voice": {
+    "windows": null,
+    "mac": null
+  }
+}
