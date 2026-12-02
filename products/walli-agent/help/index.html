@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walli Agent Help · Install, permissions, dictation, meetings</title>
+<meta name="description" content="Getting started with Walli Agent: installing, the macOS permissions and why each is needed, API keys, dictation, meetings, computer control, troubleshooting and removing your data.">
+<link rel="canonical" href="https://burkettinv.com/products/walli-agent/help/">
+<meta name="theme-color" content="#FDFCFA" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1F1E1C" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Walli">
+<meta property="og:title" content="Walli Agent Help · Install, permissions, dictation, meetings">
+<meta property="og:description" content="Getting started with Walli Agent: installing, the macOS permissions and why each is needed, API keys, dictation, meetings, computer control, troubleshooting and removing your data.">
+<meta property="og:url" content="https://burkettinv.com/products/walli-agent/help/">
+<meta property="og:image" content="https://burkettinv.com/products/assets/og/walli.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/products/assets/fonts/source-serif-4-latin-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/products/assets/products.css?v=20261202">
+<script>document.documentElement.classList.add("js")</script>
+<script src="/products/assets/products.js?v=20261202" defer></script>
+</head>
+<body class="agent">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="logo" href="/products/" aria-label="Walli, all products">
+        <img class="logo-ink" src="/products/assets/brand/walli-wordmark-ink.svg" width="71" height="26" alt="Walli">
+        <img class="logo-white" src="/products/assets/brand/walli-wordmark-white.svg" width="71" height="26" alt="Walli">
+      </a>
+      <nav class="site-nav" aria-label="Walli products">
+        <a href="/products/walli-agent/" aria-current="true">Agent</a>
+        <a href="/products/walli-voice/">Voice</a>
+        <a class="ext" href="https://wallicalendar.com/">Calendar</a>
+      </nav>
+    </div>
+  </header>
+  <div class="product-bar">
+    <div class="wrap">
+      <a class="product-name" href="/products/walli-agent/">Walli Agent</a>
+      <nav class="product-nav" aria-label="Walli Agent">
+        <a class="wide" href="/products/walli-agent/">Overview</a>
+        <a href="/products/walli-agent/help/" aria-current="page">Help</a>
+        <a href="/products/walli-agent/privacy/">Privacy</a>
+        <a class="btn btn-primary btn-sm" href="/products/walli-agent/#download">Download</a>
+      </nav>
+    </div>
+  </div>
+
+  <main id="main">
+    <header class="doc-hero">
+      <div class="wrap">
+        <p class="eyebrow">Walli Agent · Help</p>
+        <h1 class="h1">Getting started, <em>and getting unstuck.</em></h1>
+        <p class="lede">Install the app, allow what you use, and try a first dictation. The rest of this page covers each feature, what to do when something goes wrong, and how to remove everything.</p>
+        <p class="hero-meta"><span>For version 1.0.0</span><span>Apple Silicon, macOS 14.2 or later</span></p>
+      </div>
+    </header>
+
+    <div class="wrap doc">
+      <nav class="toc" aria-label="On this page">
+        <p class="eyebrow">On this page</p>
+        <ol>
+          <li><a href="#install">Install</a></li>
+          <li><a href="#permissions">Permissions</a></li>
+          <li><a href="#keys">API keys</a></li>
+          <li><a href="#dictation">Dictation</a></li>
+          <li><a href="#commands">Command Mode</a></li>
+          <li><a href="#meetings">Meetings</a></li>
+          <li><a href="#computer-control">Computer control</a></li>
+          <li><a href="#assistants">Claude and Codex</a></li>
+          <li><a href="#troubleshooting">Troubleshooting</a></li>
+          <li><a href="#uninstall">Uninstall</a></li>
+        </ol>
+      </nav>
+
+      <div class="prose wide">
+        <section id="install">
+          <h2><span class="num">01</span>Install</h2>
+          <p>Walli Agent runs on a Mac with Apple Silicon and macOS 14.2 or later. The app is about 3 GB because it carries its own speech model and everything else it needs. Nothing more is downloaded when you first open it.</p>
+          <ol class="steps-list">
+            <li><strong>Download it.</strong> Get the disk image from the <a href="/products/walli-agent/#download">download section</a>. If you want to check the file, compare its SHA-256 with the one shown there.</li>
+            <li><strong>Drag it to Applications.</strong> Open the disk image and drag Walli Agent into your Applications folder. Keep the app in one piece; do not move files out of it.</li>
+            <li><strong>Open it.</strong> Walli Agent shows a Dock icon and a small icon in the menu bar. Closing the window leaves it running in the menu bar. Press <kbd>Option</kbd> <kbd>Space</kbd> to show or hide the window from anywhere.</li>
+            <li><strong>Try a dictation.</strong> Click into any text field, hold the <kbd>fn</kbd> (Globe) key, say a sentence, and let go. macOS asks for the microphone the first time.</li>
+          </ol>
+          <p class="notice">If macOS says the app cannot be opened or cannot be checked, stop there and write to us at <a href="#contact" data-contact-ref>the address at the foot of this page</a> with the exact message. Do not turn off Gatekeeper or remove the quarantine flag to force it open.</p>
+        </section>
+
+        <section id="permissions">
+          <h2><span class="num">02</span>Permissions, and why each one is needed</h2>
+          <p>macOS asks for each permission the first time a feature needs it. Dictation uses the first three. Meetings and computer control use the others, and you can leave those ungranted if you never use them. Review each request yourself. You can change any of them later in System Settings, under Privacy &amp; Security.</p>
+
+          <div class="perms">
+            <div class="perm">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="9.5" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></span>
+              <h4>Microphone <span class="tag">Dictation · Meetings</span></h4>
+              <p>So Walli Agent can hear you. It is used for dictation, for the “Hey Walli” wake phrase if you turn that on, and for your side of a call. What it hears is turned into text on your Mac. The audio is not saved and not sent anywhere.</p>
+              <p class="without">Without it: nothing can be dictated or transcribed.</p>
+            </div>
+            <div class="perm">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M4 3.5l11 5.2-4.6 1.5L8.9 15z"/><path d="M11.2 11.2l4 4"/></svg></span>
+              <h4>Accessibility <span class="tag">Dictation · Computer control</span></h4>
+              <p>So Walli Agent can type for you. For dictation, it puts the text at your cursor and checks that it landed in the field you started in. It also lets the Escape, paste-again and show-window shortcuts work while another app is in front. For computer control, it reads the controls on screen and clicks and types.</p>
+              <p class="without">Without it: Walli Agent cannot type into other apps. Dictated text stays in the Dictation history for you to copy, and live computer control cannot act.</p>
+            </div>
+            <div class="perm">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M5.5 8h.01M8.5 8h.01M11.5 8h.01M14.5 8h.01M6.5 12h7"/></svg></span>
+              <h4>Input Monitoring <span class="tag">Dictation</span></h4>
+              <p>So Walli Agent can tell that you are holding the Globe (fn) key. macOS only reports that key to apps with this permission. Walli Agent looks for its own shortcut keys and nothing else. It does not record what you type.</p>
+              <p class="without">Without it: the Globe key may not start dictation. You can choose Right Option, Right Command or Right Control as the hold key in the Dictation view instead.</p>
+            </div>
+            <div class="perm">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="10" rx="2"/><path d="M7 17h6M10 13.5V17"/></svg></span>
+              <h4>Screen &amp; System Audio Recording <span class="tag">Meetings · Computer control</span></h4>
+              <p>This one permission covers two different jobs.</p>
+              <p><strong>System audio, for meetings.</strong> To transcribe the other people on a call, Walli Agent listens to the meeting app’s sound on your Mac. It transcribes that sound in memory and keeps only the text.</p>
+              <p><strong>The screen, for computer control.</strong> To decide the next step of a task, Walli Agent takes a picture of the screen. A Preview reads the screen too. Each run keeps its screenshots on your Mac so you can review what it saw.</p>
+              <p class="without">Without it: a transcript contains only your own voice, and computer control cannot see the screen. Walli Agent never records your screen as video.</p>
+            </div>
+            <div class="perm">
+              <span class="icon" aria-hidden="true"><svg viewBox="0 0 20 20"><rect x="2.5" y="3" width="9" height="7" rx="1.5"/><rect x="8.5" y="10" width="9" height="7" rx="1.5"/><path d="M14.5 3.5l1.8 1.8-1.8 1.8M5.5 16.5l-1.8-1.8 1.8-1.8"/></svg></span>
+              <h4>Automation <span class="tag">Computer control</span></h4>
+              <p>So Walli Agent can ask macOS which app is in front, bring another app forward and open a website while it carries out a task. macOS shows this as permission to control System Events. If you connect an assistant and ask it to read your mail, macOS asks separately for the Mail app. Mail access is read-only.</p>
+              <p class="without">Without it: computer control cannot tell which app it is working in, so runs fail early.</p>
+            </div>
+          </div>
+
+          <p>The first-run checklist in the Ask view shows which of these are granted, with a button to the right pane of System Settings for each. Choose <strong>Permissions</strong> in the sidebar to bring it back.</p>
+        </section>
+
+        <section id="keys">
+          <h2><span class="num">03</span>API keys</h2>
+          <p>Dictation, meeting transcripts and transcript search need no keys. Keys are only for the cloud features: computer control, Smart clean-up, rewriting selected text and meeting summaries. The keys are yours, the services bill you directly, and nothing passes through us.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Key</th><th>Used for</th><th>Where to get it</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">TypeSafe</th><td data-label="Used for">Computer control. Its Jev classifier chooses each step.</td><td data-label="Where to get it">console.typesafe.ai</td></tr>
+                <tr><th scope="row">A writing model</th><td data-label="Used for">The text a task types, the final answer of a task, Smart clean-up, rewriting and summaries.</td><td data-label="Where to get it">One of: an Anthropic key, an xAI key, Amazon Bedrock credentials, or your own Claude login.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="steps-list">
+            <li>Open <strong>Settings</strong> from the sidebar, or press <kbd>Command</kbd> <kbd>,</kbd>.</li>
+            <li>Paste your TypeSafe key. Choose a writing provider and paste its key.</li>
+            <li>To use your Claude login instead of a key, choose <strong>Claude (your login)</strong>, click <strong>Get a sign-in token</strong>, sign in in the browser, paste the token and press <strong>Test</strong>.</li>
+          </ol>
+          <p>Keys go straight into the macOS Keychain. They are not written to a settings file. Smart clean-up, rewriting and summaries use Anthropic, xAI or your Claude login. Amazon Bedrock is available for computer control only.</p>
+        </section>
+
+        <section id="dictation">
+          <h2><span class="num">04</span>Dictation</h2>
+          <p>Speech is recognised on your Mac by the English speech model inside the app. Dictation works with no connection and whether or not you have entered any keys.</p>
+          <dl class="keys">
+            <div><dt><kbd>fn</kbd> hold</dt><dd>Talk while you hold it. Let go to finish. The text is typed at your cursor.</dd></div>
+            <div><dt><kbd>fn</kbd> double-tap</dt><dd>Hands-free. Tap again to finish.</dd></div>
+            <div><dt><kbd>Esc</kbd></dt><dd>Cancel the current dictation and anything still being worked on.</dd></div>
+            <div><dt><kbd>Control</kbd> <kbd>Command</kbd> <kbd>V</kbd></dt><dd>Paste the last result again, wherever your cursor is now.</dd></div>
+            <div><dt><kbd>fn</kbd> then <kbd>Control</kbd></dt><dd>Command Mode. See the next section.</dd></div>
+          </dl>
+          <p>The Globe (fn) key is the default. You can change it to Right Option, Right Command or Right Control in the Dictation view.</p>
+
+          <h3>The pill</h3>
+          <p>A thin grey sliver rests at the edge of your screen. While you hold the key it grows into a small dark pill with a teal waveform, and it pulses while your words are written out. During a meeting it stays up, with a Stop square at its foot. Drag it anywhere. Near an edge it settles against it, and the spot is remembered. You can hide the sliver in the Dictation view; the pill still appears while you dictate or record.</p>
+
+          <figure class="figure">
+            <div class="shot crop">
+              <div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">Walli Agent</span></div>
+              <picture>
+                <source srcset="/products/assets/img/walli-agent/vocabulary-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="/products/assets/img/walli-agent/vocabulary-light.webp" width="2360" height="1520" loading="lazy" decoding="async" alt="The Dictation view scrolled to its settings: the clean-up choice, and boxes for the dictionary, replacements and snippets, with a Save button.">
+              </picture>
+            </div>
+            <figcaption>Clean-up, dictionary, replacements and snippets in the Dictation view. Sample data.</figcaption>
+          </figure>
+
+          <h3>How much clean-up you want</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Clean-up</th><th>What it does</th><th>Where it runs</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Smart</th><td data-label="What it does">Local rules, then an AI polish that handles self-corrections and lists. If the AI is slow or unavailable, you get the rules-only text.</td><td data-label="Where it runs">Recognition on your Mac. The text and your dictionary terms go to your writing provider.</td></tr>
+                <tr><th scope="row">Fast</th><td data-label="What it does">Punctuation, spacing, your dictionary and your replacements.</td><td data-label="Where it runs">On your Mac.</td></tr>
+                <tr><th scope="row">Off</th><td data-label="What it does">The words as recognised.</td><td data-label="Where it runs">On your Mac.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p>A new install starts on Smart. With no writing provider set up, Smart has nothing to send to and you get the rules-only text. Choose Fast or Off if you want dictated text never to leave your Mac.</p>
+          <ul>
+            <li><strong>Dictionary.</strong> Names and terms to spell exactly, such as <code>UAT, Wrike, Coupa</code>.</li>
+            <li><strong>Replacements.</strong> A repeat mishearing and what you meant, one per line: <code>heard =&gt; meant</code>.</li>
+            <li><strong>Snippets.</strong> A spoken phrase that expands to saved text: <code>my email =&gt; me@example.com</code>. Snippet text is hidden from the AI during Smart clean-up.</li>
+          </ul>
+          <p>Click <strong>Save</strong> after changes.</p>
+
+          <h3>When the words do not appear</h3>
+          <ul>
+            <li><strong>The field changed while you spoke.</strong> Walli Agent will not guess where to type. Your words are in the Dictation history and on the clipboard. Click the right field and paste, or press <kbd>Control</kbd> <kbd>Command</kbd> <kbd>V</kbd>.</li>
+            <li><strong>Speech is unavailable.</strong> Use <strong>Retry speech</strong> in the Dictation view. If <strong>Retry captured speech</strong> is offered, it tries the same audio again without you repeating yourself. That audio is held in memory for up to two minutes and is never saved as a file.</li>
+            <li><strong>“Incomplete capture · review before using.”</strong> The microphone dropped out, changed device, or the dictation reached its limit. Some words may be missing. The words that survived are kept for you to read; they are not typed, polished or run as a command.</li>
+          </ul>
+          <p>One dictation can run for up to twenty minutes. For anything longer, use Meetings.</p>
+
+          <figure class="figure">
+            <div class="shot crop">
+              <div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">Walli Agent</span></div>
+              <picture>
+                <source srcset="/products/assets/img/walli-agent/recovery-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="/products/assets/img/walli-agent/recovery-light.webp" width="2360" height="1520" loading="lazy" decoding="async" alt="The Dictation history showing an entry marked Incomplete capture, review before using, with a warning that audio input was interrupted and some words may be missing.">
+              </picture>
+            </div>
+            <figcaption>An interrupted dictation, kept for review. Sample data.</figcaption>
+          </figure>
+        </section>
+
+        <section id="commands">
+          <h2><span class="num">05</span>Command Mode</h2>
+          <p>Hold the dictation key and add <kbd>Control</kbd>. What you say is treated as an instruction, not as text to type. If you have turned on the wake phrase, you can say “Hey Walli” followed by the instruction.</p>
+          <h3>Phrases that work offline</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Say</th><th>What happens</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">“Show my last dictation”</th><td data-label="What happens">Opens the dictation history.</td></tr>
+                <tr><th scope="row">“Copy my last dictation”</th><td data-label="What happens">Copies the most recent result.</td></tr>
+                <tr><th scope="row">“Start transcription”</th><td data-label="What happens">Starts a transcript with the detected meeting app, or the microphone only if none is clear.</td></tr>
+                <tr><th scope="row">“Stop transcription”</th><td data-label="What happens">Finishes and saves the transcript.</td></tr>
+                <tr><th scope="row">“Search meetings for accrual upload”</th><td data-label="What happens">Finds saved transcript passages.</td></tr>
+                <tr><th scope="row">“Find where Austin mentioned UAT last week”</th><td data-label="What happens">Searches by speaker and the previous Monday to Sunday.</td></tr>
+                <tr><th scope="row">“Show offline commands”</th><td data-label="What happens">Shows this list in the app.</td></tr>
+                <tr><th scope="row">“Stop”</th><td data-label="What happens">Stops a task that Walli Agent started and cancels pending dictation.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Anything else uses the cloud</h3>
+          <p>With text selected, an instruction such as “make this shorter” rewrites the selection using your writing provider. The selected text, your instruction and your dictionary terms are sent to it. With nothing selected, an instruction starts a computer-control task. Ordinary dictation is always just text: saying “stop” while dictating types the word.</p>
+        </section>
+
+        <section id="meetings">
+          <h2><span class="num">06</span>Meetings</h2>
+          <p>Walli Agent transcribes a call on your Mac. Nothing joins the meeting. Only text is saved, so a transcript cannot be played back.</p>
+          <p class="notice warn"><strong>Tell everyone on the call.</strong> Many places require every person’s agreement before a conversation is recorded or transcribed. Walli Agent cannot know where the others are. Before the first transcription it shows a notice and does not start until you accept it. Say at the start that the call is being transcribed, and stop if anyone objects.</p>
+
+          <h3>Start and stop</h3>
+          <ol class="steps-list">
+            <li>When a meeting app starts using the microphone, a small card asks whether to take notes. It fades after about 12 seconds if you ignore it. You can also open <strong>Meetings</strong> and choose <strong>Start transcription</strong>.</li>
+            <li>Check the source line. “Waiting for app audio” means the other side is not reaching Walli Agent yet.</li>
+            <li>Read the live words under <strong>Transcript</strong>. <strong>My thoughts</strong> is a place for notes you type yourself.</li>
+            <li>Choose <strong>Stop</strong> in the meeting or on the pill. The transcript is saved, and you can reopen it to review, name speakers, or copy the text.</li>
+          </ol>
+          <p>Calls are noticed in Teams, Zoom, Webex, FaceTime, Slack, Discord, WhatsApp and in a browser.</p>
+
+          <h3>What gets captured</h3>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Source</th><th>Captures</th><th>Keep in mind</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Detected meeting app</th><td data-label="Captures">Your microphone and that app’s sound.</td><td data-label="Keep in mind">For a browser call this is the whole browser, including other tabs.</td></tr>
+                <tr><th scope="row">Microphone only</th><td data-label="Captures">What your microphone hears.</td><td data-label="Keep in mind">Everyone sharing your microphone is labelled You.</td></tr>
+                <tr><th scope="row">All computer audio</th><td data-label="Captures">Your microphone and every sound the Mac plays.</td><td data-label="Keep in mind">A manual choice. It is never picked for you.</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h3>When a call starts</h3>
+          <p>In <strong>Settings</strong>, under <strong>When a call starts</strong>, choose <strong>Ask before transcribing</strong>, <strong>Automatically transcribe detected calls</strong> or <strong>Do nothing</strong>. A new install asks. Automatic mode starts after about six seconds of a meeting app using the microphone and finishes after about forty seconds of quiet. Use it only if you always tell people. Choosing <strong>Always for this series</strong> on the card starts later calls with the same title on their own.</p>
+
+          <h3>Speakers</h3>
+          <p>Your microphone is <strong>You</strong>. Other voices get labels such as <strong>Speaker 1</strong> and <strong>Speaker 2</strong> for that meeting. Open <strong>Speaker names</strong> to type a name, or reset one. Walli Agent can pick up a name from the meeting app’s on-screen speaking indicator when it is clear and repeated.</p>
+          <p>A name applies to that speaker across one meeting. It is not a voiceprint and is not carried to other meetings. Short turns, similar voices, people talking over each other and shared microphones can all be attributed wrongly, so check names before you rely on them.</p>
+
+          <h3>Summaries</h3>
+          <p>Summaries are off unless you turn on <strong>Generate a summary after the call</strong>. When on, the finished transcript and your dictionary terms are sent to Anthropic or xAI, whichever you have set up, with the provider you chose in Settings tried first. It returns a summary, decisions, action items and open questions.</p>
+
+          <h3>Find an exact passage</h3>
+          <ol class="steps-list">
+            <li>In <strong>Meetings</strong>, switch from <strong>Meeting titles</strong> to <strong>Transcript words</strong>.</li>
+            <li>Type a few words or a phrase in quotes, such as <code>"ready for UAT"</code>.</li>
+            <li>Filter by speaker or by dates if you like.</li>
+            <li>Choose <strong>Open passage</strong>. The meeting opens with the line highlighted.</li>
+          </ol>
+          <p>This searches the saved text on your Mac. It does not search audio, and it does not ask an AI to produce an answer.</p>
+
+          <figure class="figure">
+            <div class="shot crop">
+              <div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">Walli Agent</span></div>
+              <picture>
+                <source srcset="/products/assets/img/walli-agent/passage-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="/products/assets/img/walli-agent/passage-light.webp" width="2360" height="1520" loading="lazy" decoding="async" alt="A saved meeting transcript with one line highlighted. Speakers are named Austin and Morgan, and one line from Them is marked uncertain speaker and overlapping speech.">
+              </picture>
+            </div>
+            <figcaption>A search result opened at its line. One voice is still marked uncertain. Sample data.</figcaption>
+          </figure>
+        </section>
+
+        <section id="computer-control">
+          <h2><span class="num">07</span>Computer control</h2>
+          <p>Computer control needs a TypeSafe key, a writing model and an internet connection. It is cloud-assisted: each step is chosen by an outside service from what is on your screen. It works on the real pointer and keyboard, in front of you.</p>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Mode</th><th>What happens</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Preview only</th><td data-label="What happens">Walli Agent looks at the screen once and describes what it would do. It does not click or type. This is where a new install starts.</td></tr>
+                <tr><th scope="row">Live actions</th><td data-label="What happens">Walli Agent clicks and types, one step at a time, and shows each step with a picture of what it saw.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <ol class="steps-list">
+            <li>Open <strong>Ask</strong>. Name the app, the result you want, and where to stop. For example: “In this blank TextEdit document, type a three-line packing list. Stop after the text is entered.”</li>
+            <li>Leave it on <strong>Preview only</strong> the first time and read what it would do.</li>
+            <li>Switch to <strong>Live actions</strong> when you are ready, and watch.</li>
+          </ol>
+
+          <h3>What it asks before doing</h3>
+          <p>In a live run, Walli Agent stops and shows an <strong>Allow</strong> / <strong>Skip</strong> card before clicking anything that sends, pays, buys, deletes, submits or posts, and before pressing Return in a message field. Tasks that run on a schedule or from a connected assistant skip those actions unless you said otherwise.</p>
+          <ul>
+            <li><strong>Allowed apps.</strong> Name apps in Settings and it may act only inside them.</li>
+            <li><strong>Action cap.</strong> A run stops after 40 actions by default, so a confused run cannot wander.</li>
+            <li><strong>Stall check.</strong> Two steps in a row that change nothing stop the run.</li>
+            <li><strong>Stale screen.</strong> If the window or field changed while it was deciding, it stops for you to look.</li>
+          </ul>
+
+          <h3>Stopping it</h3>
+          <p>Press the <strong>Stop</strong> button, or push the pointer hard into the top-left corner of the screen. Wait for the stopped state before you carry on by hand. Only one task can control the Mac at a time.</p>
+        </section>
+
+        <section id="assistants">
+          <h2><span class="num">08</span>Claude and Codex</h2>
+          <p>You can let an assistant running on your Mac use Walli Agent’s tools: search your transcripts, read a meeting, or run a task. This is optional, and it is separate from choosing Claude as your writing model. What the assistant asks for enters its conversation, under that assistant’s own terms.</p>
+          <p>Walli Agent prints the setup for you. It does not edit another app’s settings. In Terminal:</p>
+          <pre class="code"><code>"/Applications/Walli Agent.app/Contents/Resources/runtime/bin/python3.12" -I -B \
+  "/Applications/Walli Agent.app/Contents/Resources/scripts/client_setup.py" --format claude</code></pre>
+          <p>Use <code>--format codex</code> for Codex. Add the printed <code>desktop-agent</code> entry to that app’s own configuration, keep its other entries, then quit and reopen it. A safe first request is: “List the Walli tools available to this chat. Call only capabilities. Do not look at the screen or run a task.”</p>
+          <p>To check the connection without starting the app or touching the screen:</p>
+          <pre class="code"><code>"/Applications/Walli Agent.app/Contents/Resources/launch_mcp.sh" --check</code></pre>
+
+          <figure class="figure">
+            <div class="shot crop">
+              <div class="shot-bar" aria-hidden="true"><span class="lights"><i></i><i></i><i></i></span><span class="title">Walli Agent</span></div>
+              <picture>
+                <source srcset="/products/assets/img/walli-agent/connections-dark.webp" media="(prefers-color-scheme: dark)">
+                <img src="/products/assets/img/walli-agent/connections-light.webp" width="2360" height="1520" loading="lazy" decoding="async" alt="The Connections view in Walli Agent, explaining how local assistants reach Walli's tools and that a configured writer is a separate setting.">
+              </picture>
+            </div>
+            <figcaption>The Connections view. Sample data.</figcaption>
+          </figure>
+        </section>
+
+        <section id="troubleshooting">
+          <h2><span class="num">09</span>Troubleshooting</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>What you see</th><th>What to try</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Nothing happens when I hold the key</th><td data-label="What to try">Check that <strong>Dictation on</strong> is ticked and saved. Check Input Monitoring and Microphone in System Settings. Try another hold key in the Dictation view.</td></tr>
+                <tr><th scope="row">Words were recognised but not typed</th><td data-label="What to try">Look in the Dictation history. Click the field you meant and press <kbd>Control</kbd> <kbd>Command</kbd> <kbd>V</kbd>. Check Accessibility in System Settings. Look at the field first so you do not paste twice.</td></tr>
+                <tr><th scope="row">“Speech unavailable”</th><td data-label="What to try">Use <strong>Retry speech</strong> in the Dictation view.</td></tr>
+                <tr><th scope="row">Smart clean-up fails offline</th><td data-label="What to try">Choose Fast or Off. Smart needs a connection and a writing provider.</td></tr>
+                <tr><th scope="row">Only my voice is in the transcript</th><td data-label="What to try">Check the source. Microphone only cannot hear the other side. Check Screen &amp; System Audio Recording in System Settings, then start again at a suitable moment.</td></tr>
+                <tr><th scope="row">A speaker has the wrong name</th><td data-label="What to try">Open <strong>Speaker names</strong> and correct or reset it. If two voices were merged into one speaker, renaming cannot split them.</td></tr>
+                <tr><th scope="row">Search finds nothing</th><td data-label="What to try">Switch to <strong>Transcript words</strong>, clear the filters, and use the words as they were transcribed.</td></tr>
+                <tr><th scope="row">A live run does nothing, or says it lacks Accessibility</th><td data-label="What to try">Turn on Walli Agent under Accessibility in System Settings.</td></tr>
+                <tr><th scope="row">“Could not create image from display”</th><td data-label="What to try">Turn on Walli Agent under Screen &amp; System Audio Recording.</td></tr>
+                <tr><th scope="row">“The writer is disabled”</th><td data-label="What to try">The chosen writing provider has no key in Settings. The run can still click, but it cannot type free text or write an answer.</td></tr>
+                <tr><th scope="row">A voice phrase started a task instead of a command</th><td data-label="What to try">Use the exact phrases listed under Command Mode.</td></tr>
+                <tr><th scope="row">Stop says another client owns the run</th><td data-label="What to try">Stop it from the Claude or Codex session that started it.</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <h3>Check the installation</h3>
+          <p>This checks that the app’s files are complete. It does not open the app, use the microphone or use the network:</p>
+          <pre class="code"><code>"/Applications/Walli Agent.app/Contents/MacOS/Walli Agent" --check-install</code></pre>
+          <p>If it reports a failure, download a fresh copy. Do not repair the app by editing files inside it.</p>
+          <h3>Ask for help</h3>
+          <p>Write to us at <a href="#contact" data-contact-ref>the address at the foot of this page</a>. Say what you saw, which view you were in, and whether the text survived in history. The log is at <code>~/Library/Logs/Desktop Agent.log</code>. Read it before you send it: it can contain the text of your tasks. Never send API keys.</p>
+        </section>
+
+        <section id="uninstall">
+          <h2><span class="num">10</span>Update, uninstall and delete your data</h2>
+          <h3>Update</h3>
+          <p>Walli Agent does not update itself and does not check for updates. To update, finish or stop any transcription, quit the app, and drag the new version into Applications. Your data, keys and permissions stay where they are.</p>
+          <h3>Uninstall</h3>
+          <p>Walli Agent has no uninstaller. Dragging the app to the Trash removes the app only. To remove everything:</p>
+          <ol class="steps-list">
+            <li>If <strong>Start at login</strong> is on, turn it off in Settings. Then quit Walli Agent from its menu-bar icon.</li>
+            <li>Drag <strong>Walli Agent</strong> from Applications to the Trash.</li>
+            <li>Delete the data folder, <code>~/Library/Application Support/Desktop Agent/</code>. It holds your transcripts, dictation history, task runs with their screenshots, and schedules.</li>
+            <li>Delete the log, <code>~/Library/Logs/Desktop Agent.log</code>.</li>
+            <li>Open Keychain Access, search for <code>com.treyburkett.desktop-agent</code>, and delete the entries. These are your keys and settings.</li>
+            <li>In System Settings, under Privacy &amp; Security, remove Walli Agent from Microphone, Accessibility, Input Monitoring, Screen &amp; System Audio Recording and Automation.</li>
+            <li>If you connected Claude or Codex, remove the <code>desktop-agent</code> entry from that app’s configuration.</li>
+          </ol>
+          <p>In Finder, choose Go, then Go to Folder, and paste a path to reach these places. The folders are named “Desktop Agent”, the app’s working name before release.</p>
+          <h3>Delete one thing</h3>
+          <p>Each meeting is a folder inside <code>Meetings</code>, and each task run is a folder inside <code>Runs</code>, both in the data folder above. Delete a folder to delete that meeting or run. Keys can be cleared one at a time in Settings.</p>
+        </section>
+
+        <section>
+          <div class="next two">
+            <a href="/products/walli-agent/privacy/"><b>Privacy policy</b><span>What stays on your Mac, what leaves it, and when.</span></a>
+            <a href="/products/terms/"><b>Terms of use</b><span>The short terms that cover the download.</span></a>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="logo" href="/products/" aria-label="Walli, all products">
+        <img class="logo-ink" src="/products/assets/brand/walli-wordmark-ink.svg" width="71" height="26" alt="Walli">
+        <img class="logo-white" src="/products/assets/brand/walli-wordmark-white.svg" width="71" height="26" alt="Walli">
+      </a>
+          <p>A Burkett Investments product.</p>
+        </div>
+        <nav class="footer-col" aria-label="Walli Agent pages">
+          <h2>Walli Agent</h2>
+          <a href="/products/walli-agent/">Overview</a>
+          <a href="/products/walli-agent/#download">Download</a>
+          <a href="/products/walli-agent/help/">Help</a>
+          <a href="/products/walli-agent/privacy/">Privacy policy</a>
+          <a href="/products/terms/">Terms of use</a>
+        </nav>
+        <nav class="footer-col" aria-label="The Walli family">
+          <h2>The Walli family</h2>
+          <a href="/products/">All products</a>
+          <a href="/products/walli-voice/">Walli Voice</a>
+          <a class="ext" href="https://wallicalendar.com/">Walli Calendar</a>
+        </nav>
+        <div class="footer-col" id="contact">
+          <h2>Contact</h2>
+          <a data-contact href="mailto:support@burkettinv.com">support@burkettinv.com</a>
+          <span>Burkett Investments LLC<br>Tennessee, USA</span>
+        </div>
+      </div>
+      <div class="footer-base">
+        <a class="parent" href="/" aria-label="Burkett Investments, home">
+          <img class="on-light" src="/brand/burkett-wordmark-light.svg" height="20" alt="Burkett Investments">
+          <img class="on-dark" src="/brand/burkett-wordmark-dark.svg" height="20" alt="Burkett Investments">
+        </a>
+        <p>© 2026 Burkett Investments LLC</p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
